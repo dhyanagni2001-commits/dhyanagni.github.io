@@ -50,7 +50,7 @@ watchEffect((onInvalidate) => {
 <style scoped lang="scss">
 .scroll-icon-enter-active,
 .scroll-icon-leave-active {
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.3s var(--ease-out);
 }
 
 .scroll-icon-enter-from,
@@ -83,7 +83,7 @@ watchEffect((onInvalidate) => {
     //animation up and down ease-in-out
     animation: swipeUp 1s infinite;
     animation-direction: alternate;
-    animation-timing-function: var(--ease-power2-out);
+    animation-timing-function: var(--ease-out);
 
     @keyframes swipeUp {
       0% {
@@ -114,22 +114,22 @@ watchEffect((onInvalidate) => {
   &-mouse {
     border: 3px solid var(--color-text-400);
     height: 34px;
-    border-radius: 100px;
+    border-radius: var(--radius-full);
     width: 22px;
     display: flex;
-    padding-top: 3px;
+    padding-top: 4px;
     justify-content: center;
 
     &-dot {
       width: 4px;
       height: 12px;
       background-color: var(--color-text-400);
-      border-radius: 100px;
+      border-radius: var(--radius-full);
 
       //animate up and down
       animation: scrollIconDot 1s infinite;
       animation-direction: alternate;
-      animation-timing-function: var(--ease-power2-out);
+      animation-timing-function: var(--ease-out);
 
       @keyframes scrollIconDot {
         0% {

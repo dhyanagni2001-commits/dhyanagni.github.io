@@ -12,7 +12,9 @@ html {
   color: var(--color-text-400);
   --icon-color: var(--color-text-400);
   font-family: var(--font-sans);
-  letter-spacing: 0.01em;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-y: scroll !important;
 
   --vh: 1vh;
@@ -47,7 +49,42 @@ h3,
 h4 {
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-title);
-  letter-spacing: 0;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: var(--tracking-display);
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+// Figures in metrics and counters line up column for column.
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: calc(var(--z-index-preloader) + 1);
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--type-small);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-move) var(--ease-out);
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
 }
 
 :focus-visible {
@@ -60,25 +97,25 @@ h4 {
 .nav-pill {
   --nav-hover-bg: var(--pale-blue-strong);
   --nav-active-bg: var(--cyan-dark);
-  --nav-active-text: var(--color-white-400);
+  --nav-active-text: var(--on-accent);
   --focus-ring: var(--cyan-dark);
 
   position: relative;
   display: flex;
   padding: 4px;
   border: 1px solid var(--border-light);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
   background-color: var(--pale-blue);
   color: var(--text-dark);
   transition:
-    color 0.2s ease-in-out,
-    background-color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out;
+    color 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out);
 
   &-dark {
     --nav-hover-bg: var(--raised-teal);
     --nav-active-bg: var(--cyan);
-    --nav-active-text: var(--navy);
+    --nav-active-text: var(--on-accent);
     --focus-ring: var(--cyan);
 
     border-color: var(--border-dark);
@@ -95,18 +132,17 @@ h4 {
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: transparent;
     color: inherit;
     font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font-size: 14px;
+    font-weight: 600;
     white-space: nowrap;
     transition:
-      color 0.2s ease-in-out,
-      background-color 0.2s ease-in-out,
-      transform 0.2s ease-in-out;
+      color 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out),
+      transform 0.5s var(--ease-out);
 
     @media (pointer: coarse) {
       min-height: 44px;
@@ -141,13 +177,13 @@ h4 {
 
 ::selection {
   background: var(--magenta);
-  color: rgb(255, 255, 255);
+  color: var(--on-accent);
   text-shadow: none;
 }
 
 ::-moz-selection {
   background: var(--magenta);
-  color: rgb(255, 255, 255);
+  color: var(--on-accent);
   text-shadow: none;
 }
 

@@ -104,7 +104,7 @@ watchEffect((onInvalidate) => {
 
   &-copy {
     font-weight: 700;
-    color: var(--color-white-400);
+    color: var(--on-accent);
     position: relative;
     font-family: var(--font-mono);
     text-transform: uppercase;

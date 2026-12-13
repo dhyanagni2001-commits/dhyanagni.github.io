@@ -6,39 +6,67 @@
     <meta name="robots" content="noindex" />
     <title>Page not found | Dhyan S. Agni</title>
     <style>
+      @font-face {
+        font-family: "Geist";
+        src: url(/dhyanagni.github.io/fonts/geist-variable.woff2) format("woff2-variations");
+        font-weight: 100 900;
+        font-display: swap;
+      }
       body {
         min-height: 100vh;
+        min-height: 100dvh;
         margin: 0;
         padding: 16px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
         gap: 12px;
-        background: #f3f8fb;
-        color: #123247;
-        font-family: system-ui, sans-serif;
-        text-align: center;
+        max-width: 680px;
+        margin-inline: auto;
+        background: #181818;
+        color: #ffffff;
+        font-family: "Geist", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
       h1 {
         margin: 0;
-        font-size: 32px;
+        font-size: 48px;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
       p {
         margin: 0 0 12px;
-        color: #2a4a5e;
+        color: #9b9b9b;
+        font-size: 18px;
+        line-height: 28px;
       }
       a {
-        padding: 12px 24px;
-        border-radius: 999px;
-        background: #c83f88;
-        color: #fff;
-        font-weight: 700;
+        padding: 8px 12px;
+        border-radius: 9999px;
+        background: #31b8dd;
+        color: #000000;
+        font-size: 16px;
+        font-weight: 600;
         text-decoration: none;
+        transition:
+          background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      a:hover {
+        background: color-mix(in srgb, #31b8dd 80%, #ffffff);
+      }
+      a:active {
+        transform: scale(0.98);
       }
       a:focus-visible {
-        outline: 3px solid #007c9e;
+        outline: 2px solid #31b8dd;
         outline-offset: 3px;
       }
     </style>

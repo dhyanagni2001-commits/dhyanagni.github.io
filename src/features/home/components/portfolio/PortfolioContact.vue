@@ -106,26 +106,26 @@ const handleSubmit = async () => {
   &-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
   }
 
   &-link {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 16px;
     border: 1px solid var(--border-light);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background-color: var(--surface-light);
     color: var(--text-dark);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     --icon-color: var(--cyan-dark);
     transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
+      border-color 0.3s var(--ease-out),
+      transform 0.5s var(--ease-out);
 
     @include mixins.hover {
       &:hover {
@@ -141,7 +141,7 @@ const handleSubmit = async () => {
   }
 
   &-subtitle {
-    margin: 36px 0 16px;
+    margin: 40px 0 16px;
     color: var(--text-dark);
     font-size: var(--type-h3);
   }
@@ -161,7 +161,7 @@ const handleSubmit = async () => {
   &-field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     color: var(--text-dark);
     font-size: var(--type-small);
     font-weight: 700;
@@ -169,7 +169,7 @@ const handleSubmit = async () => {
     input,
     textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12px 16px;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       background-color: var(--surface-light);
@@ -178,7 +178,7 @@ const handleSubmit = async () => {
       font-size: var(--type-body);
       font-weight: 400;
       resize: vertical;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.3s var(--ease-out);
 
       &:focus {
         border-color: var(--cyan-dark);
@@ -195,7 +195,7 @@ const handleSubmit = async () => {
   &-status {
     min-height: 1.5em;
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 14px;
 
     &-success {
       color: var(--text-dark);

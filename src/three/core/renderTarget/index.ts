@@ -1,4 +1,5 @@
 import { WebGLRenderTarget, Scene } from "three";
+import { colors } from "../../common/colors";
 import { renderer } from "../renderer";
 import { threeSizes } from "../../utils/sizes";
 import { camera as mainCamera } from "../camera";
@@ -20,8 +21,8 @@ const init = () => {
 const render = () => {
   const rendererInstance = renderer.getInstance();
   rendererInstance.setRenderTarget(instance);
-  // Darkened by the render target's colour handling; lands on --navy on screen.
-  rendererInstance.setClearColor("#356B82");
+  // Lands on --surface-0, so the lab meets the portfolio section without a seam.
+  rendererInstance.setClearColor(colors.deep);
   rendererInstance.render(scene, mainCamera.instance);
   rendererInstance.setRenderTarget(null);
 };

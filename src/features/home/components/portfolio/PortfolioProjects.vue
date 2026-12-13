@@ -72,7 +72,7 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
     }
 
     border: 1px solid var(--border-light);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background-color: var(--surface-light);
     color: var(--text-dark);
     font-family: inherit;
@@ -80,9 +80,9 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
     font-weight: 700;
     cursor: pointer;
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+      background-color 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out);
 
     @include mixins.hover {
       &:hover {
@@ -94,14 +94,14 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
     &-active:hover {
       border-color: var(--cyan-dark);
       background-color: var(--cyan-dark);
-      color: var(--color-white-400);
+      color: var(--on-accent);
     }
   }
 
   &-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
 
     > li {
       min-width: 0;
@@ -112,16 +112,17 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
     height: 100%;
     display: flex;
     flex-direction: column;
-    padding: 12px 12px 20px;
-    border: 1px solid var(--border-light);
+    padding: 12px 12px 24px;
+    // Transparent until focused, so the outline never shifts the layout.
+    border: 1px solid transparent;
     border-radius: var(--radius-lg);
-    background-color: var(--surface-light);
+    background-color: var(--surface-2);
     color: inherit;
     text-decoration: none;
     transition:
-      transform 0.3s var(--ease-power2-out),
-      border-color 0.3s var(--ease-power2-out),
-      box-shadow 0.3s var(--ease-power2-out);
+      transform 0.5s var(--ease-out),
+      background-color 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out);
 
     &:focus-visible {
       border-color: var(--cyan-dark);
@@ -129,9 +130,8 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
 
     @include mixins.hover {
       &:hover {
-        transform: translateY(-3px);
-        border-color: var(--cyan-dark);
-        box-shadow: 0 12px 28px rgba(8, 38, 58, 0.1);
+        transform: translateY(-2px);
+        background-color: var(--surface-3);
       }
     }
   }
@@ -139,14 +139,15 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
   &-image {
     margin-bottom: 16px;
     aspect-ratio: 16 / 9;
-    border-radius: var(--radius-md);
+    // Card radius 16px minus its 12px inset.
+    border-radius: var(--radius-xs);
     overflow: hidden;
 
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s var(--ease-power2-out);
+      transition: transform 0.7s var(--ease-out);
     }
   }
 
@@ -179,14 +180,14 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
   }
 
   &-result {
-    margin-top: 14px;
-    padding-top: 14px;
+    margin-top: 16px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-light);
 
     &-text {
       margin-top: 2px;
       color: var(--text-body);
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
     }
   }
@@ -199,17 +200,20 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
   }
 
   &-stack {
-    margin-top: 14px;
+    margin-top: 16px;
     margin-bottom: 16px;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    // Rows are shared across cards, so tags must not stretch to fill them.
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px;
 
     li {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background-color: var(--pale-blue);
-      color: var(--text-dark);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-4);
+      color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: var(--type-label);
     }
@@ -257,7 +261,7 @@ const categoryLabel = (id: ProjectCategory) => projectCategories.find((category)
       display: grid;
       grid-row: span 6;
       grid-template-rows: subgrid;
-      padding-bottom: 20px;
+      padding-bottom: 24px;
     }
   }
 

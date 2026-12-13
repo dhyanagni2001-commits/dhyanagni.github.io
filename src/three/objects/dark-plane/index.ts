@@ -1,4 +1,5 @@
-import { Mesh, ShaderMaterial, PlaneGeometry, Float32BufferAttribute, Color, Vector2 } from "three";
+import { Mesh, ShaderMaterial, PlaneGeometry, Float32BufferAttribute, Vector2 } from "three";
+import { colors } from "../../common/colors";
 import { scene } from "../../core/scene";
 import vertexShader from "../../shaders/dark-plane/vertex.glsl";
 import fragmentShader from "../../shaders/dark-plane/fragment.glsl";
@@ -59,7 +60,7 @@ const initMesh = () => {
     transparent: true,
     uniforms: {
       uTexture: { value: renderTarget.instance.texture },
-      uVignetteColor: { value: new Color("#08263A") },
+      uVignetteColor: { value: colors.deep.clone() },
       ...uniforms,
     },
   });

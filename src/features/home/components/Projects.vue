@@ -89,7 +89,7 @@ onMounted(loadPreviews);
     }
 
     &-copy {
-      font-weight: 900;
+      font-weight: 700;
       letter-spacing: 0.02em;
       font-size: var(--font-size-title-md);
 

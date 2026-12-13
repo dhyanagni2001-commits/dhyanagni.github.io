@@ -25,12 +25,13 @@ const { isTouch } = useAgent();
 </script>
 
 <template>
+  <a class="skip-link" href="#main">Skip to content</a>
   <Header />
 
   <!-- main page -->
-  <div :class="{ 'home-wrapper-projectIsReady': projectVisible }">
+  <main id="main" tabindex="-1" :class="{ 'home-wrapper-projectIsReady': projectVisible }">
     <Home />
-  </div>
+  </main>
 
   <Cursor v-if="!isTouch" />
 </template>

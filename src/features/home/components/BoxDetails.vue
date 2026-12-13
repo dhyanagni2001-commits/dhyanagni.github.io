@@ -137,15 +137,15 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   @include mixins.landscape {
     display: block;
     position: absolute;
-    padding-bottom: 3px;
+    padding-bottom: 4px;
     padding-right: var(--line-length);
-    width: 240px;
+    width: 256px;
     max-width: calc(var(--svw) * 30);
     transform: translate(-100%, -50%);
   }
 
   @include mixins.landscape-large {
-    width: 240px;
+    width: 256px;
   }
 
   &::after,
@@ -183,7 +183,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   &-content {
     border: var(--stroke-sm) solid var(--color-cyan-400);
     border-radius: var(--radius-md);
-    background: linear-gradient(to bottom, var(--color-hologram-top) 0%, var(--color-hologram-bottom) 100%);
+    background-color: var(--color-hologram-top);
     gap: var(--space-xxs);
     display: flex;
     flex-direction: row;
@@ -208,6 +208,11 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
     flex-direction: row;
     white-space: nowrap;
     height: var(--icon-size-sm);
+
+    // Geist Mono runs wider than the old pixel font; keep the place on one line.
+    :deep(*) {
+      white-space: nowrap;
+    }
   }
 
   &-icon {

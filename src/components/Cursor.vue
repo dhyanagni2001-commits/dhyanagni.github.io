@@ -149,7 +149,7 @@ onUnmounted(() => {
   position: relative;
   transform-origin: center;
   will-change: transform;
-  transition: transform 0.1s ease-in-out;
+  transition: transform 0.5s var(--ease-out);
 }
 
 .cursor {
@@ -158,7 +158,7 @@ onUnmounted(() => {
   left: 0;
   transform: translate(-50%, -50%);
   opacity: 0;
-  transition: opacity 0.1s ease-in-out;
+  transition: opacity 0.3s var(--ease-out);
 
   &-active {
     opacity: 1;
@@ -182,8 +182,8 @@ onUnmounted(() => {
     width: 54px;
     height: 54px;
     transition:
-      background-color 0.1s ease-in-out,
-      opacity 0.1s ease-in-out;
+      background-color 0.3s var(--ease-out),
+      opacity 0.3s var(--ease-out);
     background-color: var(--color-accent-400, var(--color-orange-400));
     border-radius: 50%;
     display: flex;
@@ -192,8 +192,8 @@ onUnmounted(() => {
     //border: var(--stroke-md) solid var(--color-white-400);
 
     &-icon {
-      color: var(--color-accent-text-400, var(--color-white-400));
-      --icon-color: var(--color-accent-text-400, var(--color-white-400));
+      color: var(--color-accent-text-400, var(--on-accent));
+      --icon-color: var(--color-accent-text-400, var(--on-accent));
       width: 24px;
     }
   }
@@ -202,8 +202,8 @@ onUnmounted(() => {
     width: 54px;
     height: 54px;
     transition:
-      background-color 0.1s ease-in-out,
-      opacity 0.1s ease-in-out;
+      background-color 0.3s var(--ease-out),
+      opacity 0.3s var(--ease-out);
     background-color: var(--color-accent-400, var(--color-orange-400));
     border-radius: 50%;
     display: flex;
@@ -212,8 +212,8 @@ onUnmounted(() => {
     //border: var(--stroke-md) solid var(--color-white-400);
 
     &-icon {
-      color: var(--color-accent-text-400, var(--color-white-400));
-      --icon-color: var(--color-accent-text-400, var(--color-white-400));
+      color: var(--color-accent-text-400, var(--on-accent));
+      --icon-color: var(--color-accent-text-400, var(--on-accent));
       width: 24px;
       transform: rotate(-45deg);
     }

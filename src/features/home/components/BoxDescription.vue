@@ -136,7 +136,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
     width: 480px;
     max-width: calc(var(--svw) * 38);
     transform: translate(-100%, -50%);
-    padding-top: 3px;
+    padding-top: 4px;
     padding-right: var(--line-length);
   }
 
@@ -223,7 +223,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
   &-content {
     border: var(--stroke-sm) solid var(--color-cyan-400);
     border-radius: var(--radius-md);
-    background: linear-gradient(to bottom, var(--color-hologram-top) 0%, var(--color-hologram-bottom) 100%);
+    background-color: var(--color-hologram-top);
 
     @include mixins.landscape {
       padding: var(--space-xs) var(--space-sm);

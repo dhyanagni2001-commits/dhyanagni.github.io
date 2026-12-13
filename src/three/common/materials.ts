@@ -8,30 +8,32 @@ import type { Material } from "three";
 
 // The room and contact textures are baked in a warm beige/orange palette.
 // Rather than re-bake them, remap colours in the fragment shader: saturated
-// oranges become hot pink, saturated yellows a soft pink tint, and the neutral
-// beiges are scaled so the old background tone lands exactly on the new one.
+// oranges become the cyan accent, saturated yellows a pale tint of it, and the
+// neutral beiges are dimmed so the props read as lit objects in a dark room.
 const palette = {
-  pink: new Color("#C83F88"),
-  softPink: new Color("#F3D3E4"),
+  pink: colors.accent,
+  softPink: colors.accentSoft,
 };
 
-// The rug fills a third of the hero, so it gets a lighter tint of the same hue
-// to leave the desk and avatar as the focal point.
+// The rug fills a third of the hero, so it gets a darker, quieter version of the
+// accent to leave the desk and avatar as the focal point.
 const carpetPalette = {
-  pink: new Color("#EDC3DA"),
-  softPink: new Color("#F9EBF3"),
+  pink: colors.accent.clone().lerp(colors.beigeLight, 0.55),
+  softPink: colors.accent.clone().lerp(colors.beigeLight, 0.75),
 };
+
+// Linear-space multiplier for the neutral (non-accent) texels. Paper white
+// lands on a mid grey, which keeps the baked shading readable on a dark page.
+const NEUTRAL_LEVEL = 0.32;
 
 const applyPalette = (
   material: MeshBasicMaterial,
-  fromBackground: string,
-  toBackground: Color,
   accents: { pink: Color; softPink: Color } = palette,
+  level: number = NEUTRAL_LEVEL,
 ) => {
-  // Ratio is computed in linear space, matching what the shader sees after
-  // sampling an sRGB texture.
-  const from = new Color(fromBackground);
-  const neutralScale = new Color(toBackground.r / from.r, toBackground.g / from.g, toBackground.b / from.b);
+  // Applied in linear space, matching what the shader sees after sampling an
+  // sRGB texture.
+  const neutralScale = new Color(level, level, level);
 
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uNeutralScale = { value: neutralScale };
@@ -90,7 +92,7 @@ export const getRoomMaterial = (): Material => {
   texture.flipY = false;
 
   roomMaterial = new MeshBasicMaterial({ map: texture });
-  applyPalette(roomMaterial as MeshBasicMaterial, "#f5efe6", colors.beigeLight);
+  applyPalette(roomMaterial as MeshBasicMaterial);
 
   return roomMaterial;
 };
@@ -101,7 +103,7 @@ export const getCarpetMaterial = (): Material => {
   texture.flipY = false;
 
   carpetMaterial = new MeshBasicMaterial({ map: texture });
-  applyPalette(carpetMaterial as MeshBasicMaterial, "#f5efe6", colors.beigeLight, carpetPalette);
+  applyPalette(carpetMaterial as MeshBasicMaterial, carpetPalette);
 
   return carpetMaterial;
 };
@@ -112,7 +114,7 @@ export const getContactMaterial = (): Material => {
   texture.flipY = false;
 
   contactMaterial = new MeshBasicMaterial({ map: texture });
-  applyPalette(contactMaterial as MeshBasicMaterial, "rgb(233, 222, 208)", colors.beigeDark);
+  applyPalette(contactMaterial as MeshBasicMaterial);
 
   return contactMaterial;
 };

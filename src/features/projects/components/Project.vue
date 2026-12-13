@@ -80,7 +80,7 @@ watch(
     justify-content: space-around;
     width: 100%;
     opacity: 0;
-    transition: opacity 0.4s ease-out;
+    transition: opacity 0.4s var(--ease-out);
 
     &-visible {
       opacity: 1;

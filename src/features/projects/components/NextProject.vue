@@ -28,7 +28,7 @@ const { project } = defineProps<{
   border-radius: var(--radius-md);
   color: var(--color-text-400);
   --icon-color: var(--color-text-400);
-  transition: background-color 0.1s ease-in-out;
+  transition: background-color 0.3s var(--ease-out);
   display: flex;
   flex-direction: row;
   align-items: center;

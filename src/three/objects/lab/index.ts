@@ -1,5 +1,6 @@
 import { resources } from "../../../utils/resources";
-import { Group, Mesh, Vector3, Color } from "three";
+import { colors } from "../../common/colors";
+import { Group, Mesh, Vector3 } from "three";
 import { scene } from "../../core/scene";
 import { labShine } from "./shine";
 import { labBase } from "./base";
@@ -61,7 +62,7 @@ const init = () => {
     position: new Vector3(0, -0.23, 1.07),
     scale: 0.17,
     renderOrder: 22,
-    color: new Color("#FFD3EC"),
+    color: colors.accentSoft.clone(),
   });
   aboutNumbers.updateFrames(0);
 

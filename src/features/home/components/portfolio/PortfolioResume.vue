@@ -35,7 +35,7 @@ import { skills, timelines } from "../../../../content/portfolio";
   gap: 40px;
 
   &-subtitle {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     color: var(--text-dark);
     font-size: var(--type-h3);
   }
@@ -72,7 +72,7 @@ import { skills, timelines } from "../../../../content/portfolio";
     &-role {
       margin-top: 2px;
       color: var(--text-dark);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
     }
 
@@ -95,7 +95,7 @@ import { skills, timelines } from "../../../../content/portfolio";
   &-skills {
     display: grid;
     gap: 12px;
-    padding: 20px;
+    padding: 24px;
     border: 1px solid var(--border-light);
     border-radius: var(--radius-lg);
     background-color: var(--surface-light);
@@ -105,7 +105,7 @@ import { skills, timelines } from "../../../../content/portfolio";
     display: grid;
     grid-template-columns: 200px 1fr;
     gap: 12px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.5;
 
     dt {

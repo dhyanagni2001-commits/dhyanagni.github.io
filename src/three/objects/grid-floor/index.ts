@@ -13,7 +13,7 @@ let material: ShaderMaterial | null = null;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const uniforms = {
-  uColor: { value: new Color("#0A3B53").convertLinearToSRGB() },
+  uColor: { value: new Color("#000000").convertLinearToSRGB() },
   uLineColor: { value: new Color("#31B8DD").convertLinearToSRGB() },
   uOpacity: { value: 0 },
   uTime: { value: 0 },

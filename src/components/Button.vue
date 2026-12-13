@@ -33,12 +33,12 @@ const classes = computed(() => ["button", `button-size-${props.size ?? "md"}`, "
 
     &-md {
       height: 44px;
-      padding: 0 26px;
+      padding: 0 24px;
     }
 
     &-lg {
       height: 50px;
-      padding: 0 34px;
+      padding: 0 32px;
     }
   }
 }

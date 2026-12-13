@@ -182,20 +182,8 @@ onBeforeUnmount(() => {
   width: 100%;
   padding-bottom: 120px;
   background-color: var(--navy);
-  // Only clip sideways: the fade below hangs above the section's top edge.
+  // The 3D lab clears to the same black, so the seam needs no fade.
   overflow-x: clip;
-
-  // Dissolves the 3D lab into the section instead of ending it on a hard line.
-  &::before {
-    content: "";
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    width: 100%;
-    height: clamp(40px, 4.5vw, 64px);
-    background: linear-gradient(to bottom, rgba(8, 38, 58, 0), var(--navy));
-    pointer-events: none;
-  }
 
   &-transition {
     position: relative;
@@ -205,7 +193,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     color: var(--text-light-muted);
     font-family: var(--font-mono);
     font-size: var(--type-label);
@@ -215,7 +203,7 @@ onBeforeUnmount(() => {
     &-line {
       width: 1px;
       height: clamp(24px, 3vw, 40px);
-      background: linear-gradient(to bottom, var(--cyan), transparent);
+      background: var(--cyan);
       animation: portfolio-line 2.4s var(--ease-smooth) infinite;
       transform-origin: top;
     }
@@ -229,7 +217,7 @@ onBeforeUnmount(() => {
     margin: 0 auto 24px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    box-shadow: 0 4px 12px rgba(4, 20, 31, 0.3);
+    box-shadow: var(--shadow-sm);
 
     &-button {
       width: 100%;
@@ -257,14 +245,14 @@ onBeforeUnmount(() => {
     background-color: var(--ice-blue);
     color: var(--text-dark);
     font-family: var(--font-sans);
-    box-shadow: 0 24px 60px rgba(4, 20, 31, 0.4);
+    box-shadow: var(--shadow-lg);
 
     &-page {
-      animation: portfolio-page-in 0.55s var(--ease-power2-out) both;
+      animation: portfolio-page-in 0.55s var(--ease-out) both;
     }
 
     &-title {
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       color: var(--text-dark);
       font-size: var(--type-h2);
     }
@@ -300,7 +288,7 @@ onBeforeUnmount(() => {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
 
     > li {
       min-width: 0;
@@ -312,7 +300,8 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     padding: 24px;
-    border: 1px solid var(--border-dark);
+    // Transparent until focused, so the outline never shifts the layout.
+    border: 1px solid transparent;
     border-radius: var(--radius-lg);
     // Opaque so the dot field behind never shows through the text.
     background-color: var(--teal-navy);
@@ -320,9 +309,8 @@ onBeforeUnmount(() => {
     font-family: var(--font-sans);
     text-decoration: none;
     transition:
-      transform 0.3s var(--ease-power2-out),
-      border-color 0.3s var(--ease-power2-out),
-      background-color 0.3s var(--ease-power2-out);
+      transform 0.5s var(--ease-out),
+      background-color 0.3s var(--ease-out);
 
     &:focus-visible {
       background-color: var(--raised-teal);
@@ -330,8 +318,7 @@ onBeforeUnmount(() => {
 
     @include mixins.hover {
       &:hover {
-        transform: translateY(-3px);
-        border-color: var(--cyan);
+        transform: translateY(-2px);
         background-color: var(--raised-teal);
       }
     }
@@ -356,28 +343,31 @@ onBeforeUnmount(() => {
     &-text {
       margin-top: 4px;
       color: var(--text-light-muted);
-      font-size: 15px;
+      font-size: 14px;
       line-height: var(--line-height-body);
     }
   }
 
   &-metric {
     color: var(--cyan);
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.2;
   }
 
   &-stack {
-    margin: 16px 0 20px;
+    margin: 16px 0 24px;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    // Rows are shared across cards, so tags must not stretch to fill them.
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px;
 
     li {
-      padding: 3px 10px;
-      border: 1px solid var(--border-dark);
-      border-radius: 999px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-4);
       color: var(--text-light);
       font-family: var(--font-mono);
       font-size: var(--type-label);
@@ -390,7 +380,7 @@ onBeforeUnmount(() => {
     font-size: var(--type-small);
     font-weight: 700;
     text-underline-offset: 3px;
-    transition: color 0.2s ease;
+    transition: color 0.3s var(--ease-out);
   }
 
   &-card:focus-visible &-link {
@@ -415,8 +405,8 @@ onBeforeUnmount(() => {
   opacity: 0;
   transform: translateY(20px);
   transition:
-    opacity 0.7s var(--ease-power2-out) var(--reveal-delay, 0ms),
-    transform 0.7s var(--ease-power2-out) var(--reveal-delay, 0ms);
+    opacity 0.7s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.7s var(--ease-out) var(--reveal-delay, 0ms);
 
   &.is-revealed {
     opacity: 1;
@@ -473,7 +463,7 @@ onBeforeUnmount(() => {
       display: grid;
       grid-row: span 5;
       grid-template-rows: subgrid;
-      padding-bottom: 20px;
+      padding-bottom: 24px;
     }
   }
 
@@ -501,7 +491,7 @@ onBeforeUnmount(() => {
   .portfolio-tabs {
     top: 8px;
     width: calc(100% - 20px);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 
     &-button {
       min-height: 44px;

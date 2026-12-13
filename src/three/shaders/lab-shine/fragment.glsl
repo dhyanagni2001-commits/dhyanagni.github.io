@@ -3,7 +3,7 @@ varying float vWave;
 
 uniform float uProgress;
 
-#define COLOR vec3(0.93,0.42,0.72)
+#define COLOR vec3(0.19, 0.72, 0.87)
 
 void main() {
   // Reduce opacity where wave is positive (y going down)

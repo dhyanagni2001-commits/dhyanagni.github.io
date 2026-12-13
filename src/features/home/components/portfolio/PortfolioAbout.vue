@@ -30,7 +30,7 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
     max-width: var(--measure);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     color: var(--text-body);
     font-size: 18px;
     font-weight: 400;
@@ -38,7 +38,7 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
   }
 
   &-subtitle {
-    margin: 40px 0 20px;
+    margin: 40px 0 24px;
     color: var(--text-dark);
     font-size: var(--type-h3);
   }
@@ -53,20 +53,17 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    padding: 20px;
-    border: 1px solid var(--border-light);
+    padding: 24px;
     border-radius: var(--radius-md);
-    background-color: var(--surface-light);
+    background-color: var(--surface-2);
     transition:
-      transform 0.3s var(--ease-power2-out),
-      border-color 0.3s var(--ease-power2-out),
-      box-shadow 0.3s var(--ease-power2-out);
+      transform 0.5s var(--ease-out),
+      background-color 0.3s var(--ease-out);
 
     @include mixins.hover {
       &:hover {
-        transform: translateY(-3px);
-        border-color: var(--cyan-dark);
-        box-shadow: 0 12px 28px rgba(8, 38, 58, 0.1);
+        transform: translateY(-2px);
+        background-color: var(--surface-3);
       }
     }
 
@@ -75,7 +72,7 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
     }
 
     &-title {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--text-dark);
       font-size: var(--type-h4);
     }
@@ -90,13 +87,13 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
       margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
 
       li {
-        padding: 3px 10px;
-        border-radius: 999px;
-        background-color: var(--pale-blue);
-        color: var(--text-dark);
+        padding: 4px 8px;
+        border-radius: var(--radius-sm);
+        background-color: var(--surface-4);
+        color: var(--text-primary);
         font-family: var(--font-mono);
         font-size: var(--type-label);
       }
@@ -106,7 +103,7 @@ import { aboutParagraphs, legacyAsset, services } from "../../../../content/port
 
 @media (max-width: 760px) {
   .about-text {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .about-services {

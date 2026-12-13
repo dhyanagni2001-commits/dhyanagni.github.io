@@ -149,7 +149,7 @@ const getInTouchClassNames = computed(() => {
   &-back {
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.2s ease-in-out;
+    transition: opacity 0.3s var(--ease-out);
     transition-delay: 0.1s;
     pointer-events: auto;
 
@@ -177,11 +177,11 @@ const getInTouchClassNames = computed(() => {
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 0.2s ease-in-out,
-      visibility 0.2s ease-in-out,
-      background-color 0.2s ease-in-out,
-      box-shadow 0.2s ease-in-out,
-      transform 0.2s ease-in-out;
+      opacity 0.3s var(--ease-out),
+      visibility 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out),
+      transform 0.5s var(--ease-out);
   }
 
   &-scrolled &-get-in-touch,
@@ -224,7 +224,7 @@ const getInTouchClassNames = computed(() => {
     cursor: pointer;
     display: flex;
     gap: var(--space-xs);
-    transition: color 0.2s ease-in-out;
+    transition: color 0.3s var(--ease-out);
     opacity: var(--scrolled);
     pointer-events: none;
 
@@ -237,7 +237,7 @@ const getInTouchClassNames = computed(() => {
     }
 
     &-isProjectPage {
-      transition: opacity 0.2s ease-in-out;
+      transition: opacity 0.3s var(--ease-out);
       pointer-events: none;
       opacity: 0;
     }
@@ -251,7 +251,7 @@ const getInTouchClassNames = computed(() => {
     }
 
     &-text {
-      font-weight: 900;
+      font-weight: 700;
       font-size: 18px;
 
       @include mixins.mq("md") {

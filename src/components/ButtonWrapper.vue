@@ -25,20 +25,20 @@ const classes = computed(() => [
 <style scoped lang="scss">
 .button-wrapper {
   border: 1px solid transparent;
-  border-radius: 100px;
+  border-radius: var(--radius-full);
   font-family: var(--font-sans);
   letter-spacing: 0.01em;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
   background-color: transparent;
   transition:
-    background-color 0.2s ease-in-out,
-    color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out,
-    box-shadow 0.2s ease-in-out,
-    transform 0.2s ease-in-out;
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    transform 0.5s var(--ease-out);
 
   &:active:not(:disabled) {
     transform: scale(0.97);
@@ -55,15 +55,15 @@ const classes = computed(() => [
 
   &-accent {
     background-color: var(--color-accent-400, var(--magenta));
-    color: var(--color-accent-text-400, var(--color-white-400));
-    --icon-color: var(--color-accent-text-400, var(--color-white-400));
+    color: var(--color-accent-text-400, var(--on-accent));
+    --icon-color: var(--color-accent-text-400, var(--on-accent));
 
     @include mixins.hover {
       &:hover:not(:disabled) {
         background-color: var(--color-hover, var(--magenta-hover));
-        color: var(--color-hover-text, var(--color-white-400));
-        --icon-color: var(--color-hover-text, var(--color-white-400));
-        box-shadow: 0 6px 16px rgba(8, 38, 58, 0.22);
+        color: var(--color-hover-text, var(--on-accent));
+        --icon-color: var(--color-hover-text, var(--on-accent));
+        box-shadow: var(--shadow-sm);
         transform: translateY(-1px);
       }
     }

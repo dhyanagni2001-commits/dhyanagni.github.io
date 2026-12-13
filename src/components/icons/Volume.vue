@@ -27,8 +27,8 @@ const props = defineProps<{
 <style scoped lang="scss">
 .volume-body {
   transition:
-    transform 0.2s ease-in-out,
-    fill 0.2s ease-in-out;
+    transform 0.5s var(--ease-out),
+    fill 0.3s var(--ease-out);
   transform: translateX(30px);
 
   &-active {
@@ -39,14 +39,14 @@ const props = defineProps<{
 .volume-wave-1,
 .volume-wave-2 {
   transition:
-    transform 0.2s ease-in-out,
-    opacity 0.2s ease-in-out,
-    fill 0.2s ease-in-out;
+    transform 0.5s var(--ease-out),
+    opacity 0.3s var(--ease-out),
+    fill 0.3s var(--ease-out);
   transform: translateX(-20px);
   opacity: 0;
 
   * {
-    transition: fill 0.2s ease-in-out;
+    transition: fill 0.3s var(--ease-out);
   }
 
   &-active {

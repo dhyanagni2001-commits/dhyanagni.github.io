@@ -18,9 +18,15 @@
   --icon-size-lg: 36px;
 
   /* Eases */
+  // Base curve for every UI transition: 500ms for movement, 300ms for colour
+  // and opacity, never under 200ms.
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-move: 0.5s;
+  --duration-fade: 0.3s;
+  // Symmetric curve kept for looping and route animations.
   --ease-smooth: cubic-bezier(0.6, 0, 0.25, 1);
-  --ease-power2-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-power2-in: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-power2-out: var(--ease-out);
+  --ease-power2-in: var(--ease-out);
 
   --transition-route-duration: 0.5s;
   --transition-route-ease: cubic-bezier(0.6, 0, 0.25, 1);
@@ -40,24 +46,33 @@
   --line-height-body: 1.6;
 
   /* Type */
-  --font-sans: "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "ProFontWindows", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-weight-heading: 700;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-weight-heading: 600;
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.08em;
 
-  --type-h2: clamp(30px, 3.4vw, 40px);
-  --type-h3: 22px;
+  /* Every size is a step of the Tailwind scale (12, 14, 16, 18, 20, 24, 30,
+     36, 48, 60, 72, 96, 128). */
+  --type-h2: clamp(30px, 3.4vw, 36px);
+  --type-h3: 20px;
   --type-h4: 18px;
   --type-body: 16px;
   --type-small: 14px;
-  --type-label: 13px;
-  --measure: 800px;
+  --type-label: 12px;
+  // Roughly 65 characters of body copy.
+  --measure: 65ch;
 
   /* Radii */
+  /* Tailwind radius steps */
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-xxl: 24px;
+  --radius-full: 9999px;
 
   /* Font Sizes */
   --font-size-xxs: 12px;
@@ -66,16 +81,16 @@
   --font-size-md: 16px;
   --font-size-lg: 18px;
   --font-size-xl: 20px;
-  --font-size-xxl: 26px;
+  --font-size-xxl: 24px;
 
   --font-size-title-xxs: 18px;
-  --font-size-title-xs: 22px;
-  --font-size-title-sm: 28px;
-  --font-size-title-md: 44px;
-  --font-size-title-lg: 56px;
+  --font-size-title-xs: 20px;
+  --font-size-title-sm: 24px;
+  --font-size-title-md: 36px;
+  --font-size-title-lg: 48px;
   --font-size-title-xl: 72px;
-  --font-size-title-xxl: 88px;
-  --font-size-title-xxxl: 112px;
+  --font-size-title-xxl: 72px;
+  --font-size-title-xxxl: 96px;
 
   /* Space */
   --space-outer: 16px;
@@ -83,9 +98,9 @@
   --space-xxs: 4px;
   --space-xs: 8px;
   --space-sm: 12px;
-  --space-md: 18px;
-  --space-lg: 28px;
-  --space-xl: 36px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
   --space-xxl: 48px;
   --space-xxxl: 64px;
 
@@ -97,7 +112,6 @@
   --stroke-xxl: 8px;
 
   @media (min-width: 840px) {
-    --radius-xxl: 48px;
     --height-header: 96px;
   }
 

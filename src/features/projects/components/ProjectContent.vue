@@ -101,7 +101,7 @@ onMounted(loadPreviews);
   }
 
   &-components {
-    padding: 20px var(--space-outer);
+    padding: 24px var(--space-outer);
     background-color: var(--color-background-400);
     width: 100%;
     display: flex;

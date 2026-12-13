@@ -1,4 +1,5 @@
-import { BufferGeometry, Points, ShaderMaterial, BufferAttribute, Color } from "three";
+import { BufferGeometry, Points, ShaderMaterial, BufferAttribute } from "three";
+import { colors as palette } from "../../common/colors";
 import vertexShader from "../../shaders/lab-particles/vertex.glsl";
 import fragmentShader from "../../shaders/lab-particles/fragment.glsl";
 import gsap from "gsap";
@@ -33,7 +34,7 @@ const init = () => {
   const noiseOffsets = new Float32Array(PARTICLE_COUNT * 3); // Noise offsets for organic movement
   const sizes = new Float32Array(PARTICLE_COUNT); // Individual size multiplier
 
-  const blueColor = new Color(0.93, 0.42, 0.72); // Pink (matches lab-shine color)
+  const blueColor = palette.accent.clone(); // Matches the lab-shine colour
 
   const BOTTOM_RADIUS = 1.0;
 

@@ -9,20 +9,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity 0.3s var(--ease-out);
   opacity: 1;
 
   &-svg {
     width: 120px;
     height: 120px;
     transition:
-      transform 0.2s var(--ease-power2-in),
-      opacity 0.2s var(--ease-power2-in);
+      transform 0.5s var(--ease-out),
+      opacity 0.3s var(--ease-out);
   }
 
   &-rect {
     transform-origin: bottom center;
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.5s var(--ease-out);
   }
 
   &-path {

@@ -110,7 +110,7 @@ onMounted(() => {
   display: none;
   opacity: 0;
   transition:
-    opacity 0.3s ease-in-out,
+    opacity 0.3s var(--ease-out),
     transform var(--transition-route-duration) var(--transition-route-ease);
 
   &-isProjectPage {
@@ -132,11 +132,11 @@ onMounted(() => {
     height: calc(100% - 8px);
     width: 128px;
     background-color: var(--nav-active-bg);
-    border-radius: 100px;
+    border-radius: var(--radius-full);
     transition:
       transform 0.3s var(--ease-smooth),
-      opacity 0.1s ease-in-out,
-      background-color 0.2s ease-in-out;
+      opacity 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
     z-index: 1;
     opacity: 0;
 

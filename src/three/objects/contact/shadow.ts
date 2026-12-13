@@ -2,12 +2,11 @@ import { resources } from "../../../utils/resources";
 import { contact } from ".";
 import { getShadowMaterial } from "../../common/materials";
 import { colors } from "../../common/colors";
-import { Color } from "three";
 
 import type { Object3D } from "three";
 
 const backgroundColor = colors.beigeDark.clone().convertLinearToSRGB();
-const shadowColor = new Color("#B3D2E0");
+const shadowColor = colors.deep.clone();
 
 const init = () => {
   initObjects();

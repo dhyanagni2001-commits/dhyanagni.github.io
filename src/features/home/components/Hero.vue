@@ -136,6 +136,11 @@ const navigatePortfolio = (page: string) => {
 
     span {
       white-space: nowrap;
+      // The only gradient on the site: hero heading text, left to right.
+      background-image: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     @include mixins.landscape {
@@ -159,7 +164,7 @@ const navigatePortfolio = (page: string) => {
     }
 
     :deep(.banner) {
-      padding: 3px var(--space-xs);
+      padding: 4px var(--space-xs);
     }
   }
 
@@ -176,9 +181,9 @@ const navigatePortfolio = (page: string) => {
   }
 
   &-status {
-    color: var(--text-dark);
+    color: var(--text-secondary);
     font-size: var(--type-small);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.5;
     // Each phrase carries its separator on the left. The negative margin and
     // clip hide the one that lands at the start of a line, so a wrapped line
@@ -201,7 +206,7 @@ const navigatePortfolio = (page: string) => {
     }
 
     @include mixins.mq("md") {
-      font-size: 15px;
+      font-size: 14px;
     }
   }
 
@@ -216,7 +221,7 @@ const navigatePortfolio = (page: string) => {
   }
 
   &-actions &-action {
-    padding: 0 18px;
+    padding: 0 16px;
 
     @include mixins.mq("xl") {
       padding: 0 24px;
@@ -234,14 +239,14 @@ const navigatePortfolio = (page: string) => {
 
 @media (max-width: 380px) {
   .hero-actions .hero-action {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 }
 
 // Smallest phones: keep all three on one row, clear of the artwork.
 @media (max-width: 340px) {
   .hero-actions .hero-action {
-    padding: 0 10px;
+    padding: 0 12px;
   }
 }
 
@@ -265,7 +270,7 @@ const navigatePortfolio = (page: string) => {
   }
 
   .hero-actions .hero-action {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .hero-title {

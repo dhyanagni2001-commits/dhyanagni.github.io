@@ -26,17 +26,17 @@ const classes = computed(() => ["button-round", `button-round-size-${props.size 
   &-size {
     &-sm {
       width: 32px;
-      padding: 6px;
+      padding: 8px;
     }
 
     &-md {
       width: 44px;
-      padding: 10px;
+      padding: 12px;
     }
 
     &-lg {
       width: 52px;
-      padding: 14px;
+      padding: 16px;
     }
   }
 }

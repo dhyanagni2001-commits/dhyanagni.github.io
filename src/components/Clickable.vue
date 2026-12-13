@@ -17,7 +17,7 @@ const props = defineProps<{
   cursor: pointer;
   position: relative;
   z-index: 0;
-  transition: color 0.1s ease-in-out;
+  transition: color 0.3s var(--ease-out);
 
   &::after {
     content: "";
@@ -30,7 +30,7 @@ const props = defineProps<{
     z-index: -1;
     border-radius: var(--radius-md);
     opacity: 0;
-    transition: opacity 0.1s ease-in-out;
+    transition: opacity 0.3s var(--ease-out);
   }
 
   @include mixins.hover {

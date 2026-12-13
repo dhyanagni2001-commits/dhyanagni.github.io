@@ -117,7 +117,7 @@ onUnmounted(() => {
     z-index: -1;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.1s ease-in-out;
+    transition: opacity 0.3s var(--ease-out);
   }
 
   @include mixins.hover {
@@ -166,8 +166,8 @@ onUnmounted(() => {
     bottom: -1px;
     right: -1px;
     background-color: var(--color-beige-400);
-    padding-left: 6px;
-    padding-top: 6px;
+    padding-left: 8px;
+    padding-top: 8px;
     border-radius: 32px 0 0 0;
     padding-right: 1px;
     padding-bottom: 1px;
@@ -175,7 +175,7 @@ onUnmounted(() => {
 
   &-button {
     &-arrow {
-      transition: transform 0.1s ease-in-out;
+      transition: transform 0.5s var(--ease-out);
       width: 100%;
       transform: rotate(calc(var(--hover) * -45deg));
     }
@@ -187,7 +187,7 @@ onUnmounted(() => {
     object-fit: cover;
 
     &-container {
-      transition: transform 0.1s ease-in-out;
+      transition: transform 0.5s var(--ease-out);
       transform: scale(calc(1 + var(--hover) * 0.02));
       aspect-ratio: 16/9;
     }

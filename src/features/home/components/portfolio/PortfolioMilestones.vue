@@ -42,16 +42,17 @@ import { legacyAsset, milestones } from "../../../../content/portfolio";
     display: flex;
     align-items: flex-start;
     gap: 24px;
-    padding: 20px;
-    border: 1px solid var(--border-light);
+    padding: 24px;
+    // Transparent until focused, so the outline never shifts the layout.
+    border: 1px solid transparent;
     border-radius: var(--radius-lg);
-    background-color: var(--surface-light);
+    background-color: var(--surface-2);
     color: inherit;
     text-decoration: none;
     transition:
-      transform 0.3s var(--ease-power2-out),
-      border-color 0.3s var(--ease-power2-out),
-      box-shadow 0.3s var(--ease-power2-out);
+      transform 0.5s var(--ease-out),
+      background-color 0.3s var(--ease-out),
+      border-color 0.3s var(--ease-out);
 
     &:focus-visible {
       border-color: var(--cyan-dark);
@@ -59,9 +60,8 @@ import { legacyAsset, milestones } from "../../../../content/portfolio";
 
     @include mixins.hover {
       &:hover:not(&-static) {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(8, 38, 58, 0.1);
-        border-color: var(--cyan-dark);
+        transform: translateY(-2px);
+        background-color: var(--surface-3);
       }
     }
 
@@ -75,7 +75,6 @@ import { legacyAsset, milestones } from "../../../../content/portfolio";
     flex: 0 0 112px;
     width: 112px;
     height: 112px;
-    border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     overflow: hidden;
 
@@ -109,7 +108,7 @@ import { legacyAsset, milestones } from "../../../../content/portfolio";
   }
 
   &-title {
-    margin: 6px 0 8px;
+    margin: 8px 0 8px;
     color: var(--text-dark);
     font-size: var(--type-h4);
     line-height: 1.3;
@@ -123,7 +122,7 @@ import { legacyAsset, milestones } from "../../../../content/portfolio";
 
   &-link {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 12px;
     color: var(--cyan-dark);
     font-size: var(--type-small);
     font-weight: 700;

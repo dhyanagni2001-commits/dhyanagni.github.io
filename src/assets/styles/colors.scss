@@ -1,61 +1,85 @@
-// Core palette. Everything on the site should resolve to one of these; the 3D
-// artwork keeps its own colours.
+// Core palette. Everything on the site resolves to one of these values.
+//
+// Surfaces are the approved dark steps, darkest to lightest. Cyan is the only
+// accent; there is no second accent colour.
 :root {
-  --navy: #08263A;
-  --teal-navy: #0A3B53;
-  --raised-teal: #10465F;
-  --ice-blue: #F3F8FB;
-  --pale-blue: #E8F3F8;
-  --text-dark: #123247;
-  --text-muted: #536F80;
-  --text-light: #F4F9FC;
-  --text-light-muted: #B8CEDA;
-  --cyan: #31B8DD;
-  --cyan-dark: #007C9E;
-  --magenta: #C83F88;
+  --surface-0: #000000;
+  --surface-1: #181818;
+  --surface-2: #1F1F1F;
+  --surface-3: #272727;
+  --surface-4: #313131;
 
-  /* Derived interaction and surface steps */
-  --magenta-hover: #A93271;
-  --pale-blue-strong: #D6E8F1;
-  --text-body: #2A4A5E;
-  --surface-light: #FFFFFF;
-  --border-light: #D3E3EC;
-  --border-dark: rgba(49, 184, 221, 0.24);
-  --focus-ring: var(--cyan-dark);
+  --text-primary: #FFFFFF;
+  --text-secondary: #9B9B9B;
+  // Long-form copy sits between the two so paragraphs are not pure white.
+  --text-copy: color-mix(in srgb, var(--text-primary) 80%, var(--text-secondary));
 
-  /* Legacy names, kept so existing components pick up the palette without edits */
-  --color-text-400: var(--text-dark);
-  --color-text-300: var(--text-muted);
+  --accent: #31B8DD;
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text-primary));
+  // Text and icons placed on an accent background.
+  --on-accent: var(--surface-0);
 
-  --color-grayscale-500: var(--pale-blue);
-  --color-grayscale-400: var(--border-light);
+  // Shadows are tinted toward the surfaces and share one light source: straight
+  // above, so offsets are vertical only.
+  --shadow-sm: 0 2px 8px color-mix(in srgb, var(--surface-0) 40%, transparent);
+  --shadow-md: 0 8px 24px color-mix(in srgb, var(--surface-0) 50%, transparent);
+  --shadow-lg: 0 24px 64px color-mix(in srgb, var(--surface-0) 60%, transparent);
 
-  --color-beige-700: var(--border-light);
-  --color-beige-600: var(--pale-blue);
-  --color-beige-500: var(--pale-blue);
-  --color-beige-400: var(--ice-blue);
+  /* Names from the earlier light theme, kept so components pick up the dark
+     palette without edits. Read them as roles, not as literal colours. */
+  --navy: var(--surface-0);
+  --teal-navy: var(--surface-2);
+  --raised-teal: var(--surface-3);
+  --ice-blue: var(--surface-1);
+  --pale-blue: var(--surface-2);
+  --pale-blue-strong: var(--surface-3);
+  --text-dark: var(--text-primary);
+  --text-muted: var(--text-secondary);
+  --text-light: var(--text-primary);
+  --text-light-muted: var(--text-secondary);
+  --cyan: var(--accent);
+  --cyan-dark: var(--accent);
+  --magenta: var(--accent);
+  --magenta-hover: var(--accent-hover);
 
-  --color-background-400: var(--ice-blue);
+  --text-body: var(--text-copy);
+  --surface-light: var(--surface-2);
+  --border-light: var(--surface-4);
+  --border-dark: var(--surface-4);
+  --focus-ring: var(--accent);
 
-  --color-black-400: var(--navy);
+  --color-text-400: var(--text-primary);
+  --color-text-300: var(--text-secondary);
 
-  --color-gray-500: var(--text-muted);
-  --color-gray-400: var(--text-light-muted);
+  --color-grayscale-500: var(--surface-2);
+  --color-grayscale-400: var(--surface-4);
 
-  --color-orange-400: var(--magenta);
+  --color-beige-700: var(--surface-4);
+  --color-beige-600: var(--surface-2);
+  --color-beige-500: var(--surface-2);
+  --color-beige-400: var(--surface-1);
 
-  --color-white-400: #FFFFFF;
+  --color-background-400: var(--surface-1);
 
-  --color-cyan-500: var(--cyan);
-  --color-cyan-400: var(--cyan);
+  --color-black-400: var(--surface-0);
 
-  --color-text-cyan-400: var(--text-light);
-  --color-text-cyan-300: var(--text-light-muted);
+  --color-gray-500: var(--surface-4);
+  --color-gray-400: var(--surface-3);
 
-  --color-dark-blue-600: var(--raised-teal);
-  --color-dark-blue-500: var(--teal-navy);
-  --color-dark-blue-400: var(--navy);
+  --color-orange-400: var(--accent);
 
-  --color-hologram-top: var(--teal-navy);
-  --color-hologram-bottom: rgba(10, 59, 83, 0.88);
+  --color-white-400: var(--text-primary);
+
+  --color-cyan-500: var(--accent);
+  --color-cyan-400: var(--accent);
+
+  --color-text-cyan-400: var(--text-primary);
+  --color-text-cyan-300: var(--text-secondary);
+
+  --color-dark-blue-600: var(--surface-3);
+  --color-dark-blue-500: var(--surface-2);
+  --color-dark-blue-400: var(--surface-0);
+
+  --color-hologram-top: var(--surface-2);
+  --color-hologram-bottom: var(--surface-2);
 }

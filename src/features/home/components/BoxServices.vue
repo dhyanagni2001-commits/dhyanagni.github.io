@@ -172,7 +172,7 @@ const services = computed(() => {
     position: relative;
     left: 0;
     bottom: 0;
-    padding-top: 3px;
+    padding-top: 4px;
     transform: translate(0, -50%);
   }
 
@@ -219,7 +219,7 @@ const services = computed(() => {
   &-content {
     border: var(--stroke-sm) solid var(--color-cyan-400);
     border-radius: var(--radius-md);
-    background: linear-gradient(to bottom, var(--color-hologram-top) 0%, var(--color-hologram-bottom) 100%);
+    background-color: var(--color-hologram-top);
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
@@ -242,7 +242,7 @@ const services = computed(() => {
     &-item {
       display: flex;
       flex-direction: column;
-      padding-left: 18px;
+      padding-left: 16px;
       position: relative;
 
       &::before {
