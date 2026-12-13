@@ -2,7 +2,6 @@
 import HeaderLink from "./HeaderLink.vue";
 import { onMounted, ref } from "vue";
 import { t } from "../i18n/utils/translate";
-import { lenis } from "../composables/useScroll";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useHeaderTheme } from "../composables/useHeaderTheme";
 import { projectId } from "../composables/useRouteObserver";
@@ -11,12 +10,9 @@ type ActiveLink = "about" | "projects" | "resume";
 const activeLink = ref<ActiveLink | null>(null);
 const sections: ActiveLink[] = ["about", "projects", "resume"];
 
+// Every link opens its tab in the portfolio section, About included, rather
+// than scrolling to the 3D avatar scene.
 const handleLinkClick = (section: ActiveLink) => {
-  if (section === "about") {
-    lenis.value?.scrollTo("#about");
-    return;
-  }
-
   activeLink.value = section;
   updateBarPosition();
   window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: section }));
